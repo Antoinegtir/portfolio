@@ -452,12 +452,14 @@ onMounted(() => {
   margin-top: 16px;
   margin-bottom: 8px;
   border-radius: 16px;
-  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(10, 132, 255, 0.55); /* App Store blue */
+  background: rgba(10, 132, 255, 0.06);
   overflow: hidden;
-  transition: background 150ms ease;
+  transition: background 150ms ease, border-color 150ms ease;
 }
 .badge:has(label.badge-head:hover) {
-  background: rgba(255, 255, 255, 0.07);
+  border-color: #0a84ff;
+  background: rgba(10, 132, 255, 0.1);
 }
 .badge + .badge {
   margin-top: 8px;
@@ -556,7 +558,7 @@ label.badge-head {
   gap: 6px;
   margin: 0 16px;
   padding: 12px 0 14px;
-  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  border-top: 1px solid rgba(10, 132, 255, 0.25);
   font-size: 11px;
   font-weight: 600;
   letter-spacing: 0.08em;
