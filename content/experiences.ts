@@ -53,7 +53,7 @@ export const experiences: Experience[] = [
       'Built updates of the iOS/Android app.',
     ],
     images: [1, 2, 3, 4, 5, 6, 7].map((n) => `/screens/stompers-0${n}.webp`),
-    badges: [{ title: 'APP STORE US', subtitle: '#1 Health & Fitness', images: ['/screens/stompers-us-top1.webp'] }],
+    badges: [{ title: 'APP STORE US', subtitle: '#1 Health & Fitness', images: ['/screens/stompers-us-1.webp'] }],
     links: [{ label: 'App Store', href: 'https://apps.apple.com/us/app/stompers-fun-step-challenge/id6477849675' }],
   },
   {

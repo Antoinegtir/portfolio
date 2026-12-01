@@ -129,18 +129,21 @@ onMounted(() => {
         :for="b.images?.length ? `badge-${experience.id}-${i}` : undefined"
         class="badge-head"
       >
-        <img src="/trophy.webp" alt="Trophy" width="32" height="32" class="badge-emoji">
-        <div class="badge-text">
-          <span class="badge-title">
-            <template v-for="(part, k) in titleParts(b.title)" :key="k">
-              <span v-if="k" class="badge-sep" aria-hidden="true">·</span>
-              <span class="badge-store">
-                <img v-if="part.logo" :src="part.logo" alt="" class="store-logo" width="14" height="14">
-                {{ part.text }}
-              </span>
-            </template>
-          </span>
-          <span class="badge-subtitle">{{ b.subtitle }}</span>
+        <div class="award">
+          <span class="laurel laurel-l" aria-hidden="true" />
+          <div class="award-text">
+            <span class="award-store">
+              <template v-for="(part, k) in titleParts(b.title)" :key="k">
+                <span v-if="k" class="badge-sep" aria-hidden="true">·</span>
+                <span class="badge-store">
+                  <img v-if="part.logo" :src="part.logo" alt="" class="store-logo" width="14" height="14">
+                  {{ part.text }}
+                </span>
+              </template>
+            </span>
+            <span class="award-title">{{ b.subtitle }}</span>
+          </div>
+          <span class="laurel laurel-r" aria-hidden="true" />
         </div>
         <svg v-if="b.images?.length" class="badge-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
           <path d="M6 9l6 6 6-6" />
@@ -163,6 +166,385 @@ onMounted(() => {
 </template>
 
 <style scoped>
+.reveal {
+  position: relative;
+  padding-bottom: 8px;
+}
+/* wavy separator between experiences: a repeating 24px sine stroke, fading out to the right */
+.reveal + .reveal::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 12px; /* close to the end of the previous app, more room below before the next heading */
+  height: 8px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='8' viewBox='0 0 20 8'%3E%3Cpath d='M0 4C3 1 7 1 10 4S17 7 20 4' fill='none' stroke='white' stroke-width='1.2'/%3E%3C/svg%3E");
+  background-repeat: repeat-x;
+  background-size: 20px 8px;
+  opacity: 0.16;
+}
+.heading {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding-top: 65px; /* 12px wave offset + 8px wave + ~45px */
+  scroll-margin-top: 0;
+}
+.icon {
+  position: relative;
+  display: block;
+  flex-shrink: 0;
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  overflow: hidden;
+}
+.icon img {
+  display: block;
+  width: 32px;
+  height: 32px;
+}
+.icon .real {
+  position: absolute;
+  inset: 0;
+}
+.veil {
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.58);
+  /* the circle is cut out of the veil (47% of the corner distance), then grows past the corners */
+  --hole: calc(47% * var(--s, 0) + var(--v, 0) * 58%);
+  -webkit-mask-image: radial-gradient(circle, transparent var(--hole), #000 calc(var(--hole) + 0.5px));
+  mask-image: radial-gradient(circle, transparent var(--hole), #000 calc(var(--hole) + 0.5px));
+}
+.pie {
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  width: 21px;
+  height: 21px;
+  border-radius: 50%;
+  /* the ring is see-through: the icon shows undimmed through it, like through the loaded share */
+  border: 2px solid transparent;
+  background: conic-gradient(transparent calc(var(--p, 0) * 360deg), rgba(0, 0, 0, 0.58) 0);
+  background-clip: padding-box;
+  transform: scale(var(--s));
+}
+.name {
+  font-size: 28px;
+  font-weight: 700;
+  line-height: 1.2;
+  color: #fff;
+}
+.period {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 14px;
+  font-size: 16px;
+  font-weight: 500;
+  color: #7c7fa6;
+  letter-spacing: 0.01em;
+}
+.period .role {
+  color: #a6a8c8;
+}
+.period .dot {
+  color: #4a4c66;
+}
+.stat {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 10px;
+  padding: 5px 10px 5px 8px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: rgba(255, 255, 255, 0.04);
+  font-size: 13px;
+  color: #bbb;
+}
+.stat svg {
+  width: 15px;
+  height: 15px;
+  color: #8b8fb8;
+}
+.stat-value {
+  font-weight: 700;
+  color: #fff;
+}
+.stat-source {
+  margin-left: 6px;
+  padding-left: 8px;
+  border-left: 1px solid rgba(255, 255, 255, 0.12);
+  font-size: 11px;
+  color: #777;
+}
+.bullets {
+  margin-top: 16px;
+  padding-left: 32px;
+  list-style: disc;
+}
+.bullets li {
+  margin-bottom: 11px;
+  font-size: 17.6px;
+  font-weight: 300;
+  line-height: 1.5;
+  color: #fff;
+}
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-top: 4px;
+  font-size: 15px;
+}
+.links a {
+  color: #4f9cff;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.ended {
+  color: #888;
+}
+.links a:hover {
+  color: #fff;
+}
+/* Portrait phone screenshots: a row of thumbnails rather than full-width images */
+.shots {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr); /* always one row of three, whatever the width */
+  gap: 8px;
+  margin-top: 16px;
+}
+@media (max-width: 480px) {
+  .shots {
+    gap: 6px;
+  }
+}
+.shot-frame {
+  transition: transform 220ms ease, box-shadow 220ms ease;
+}
+/* hover lifts the card without scaling it: a scale would resample the rounded corners */
+.shot-frame:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.5);
+}
+.shot {
+  display: block;
+  width: 100%;
+  aspect-ratio: 9 / 19.5;
+  object-fit: cover;
+  background-color: #111; /* not the shorthand: it would wipe the shimmer's background-image */
+  cursor: zoom-in;
+  transition: transform 220ms ease, filter 220ms ease, box-shadow 220ms ease;
+}
+.shot:hover {
+  filter: brightness(1.1);
+}
+@media (prefers-reduced-motion: reduce) {
+  .shot {
+    transition: none;
+  }
+  .shot-frame:hover {
+    transform: none;
+  }
+}
+.see-more {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  width: fit-content; /* as narrow as its content, centred under the grid */
+  min-height: 44px;
+  margin: 10px auto 0;
+  padding: 6px 16px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: rgba(255, 255, 255, 0.04);
+  color: #bbb;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background 150ms ease, border-color 150ms ease, color 150ms ease;
+}
+.see-more:hover {
+  color: #fff;
+  border-color: rgba(255, 255, 255, 0.2);
+  background: rgba(255, 255, 255, 0.08);
+}
+.see-more svg {
+  width: 16px;
+  height: 16px;
+  opacity: 0.7;
+  transition: transform 200ms ease;
+}
+.more-toggle {
+  position: absolute;
+  opacity: 0;
+  width: 1px;
+  height: 1px;
+  pointer-events: none;
+}
+.shot-frame--extra {
+  display: none;
+}
+.more-toggle:checked ~ .shots .shot-frame--extra {
+  display: block;
+}
+.when-closed {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+.when-open {
+  display: none;
+}
+.more-toggle:checked ~ .see-more .when-closed {
+  display: none;
+}
+.more-toggle:checked ~ .see-more .when-open {
+  display: inline;
+}
+.more-toggle:checked ~ .see-more svg {
+  transform: rotate(180deg);
+}
+.more-toggle:focus-visible ~ .see-more {
+  outline: 2px solid #4f9cff;
+  outline-offset: 2px;
+}
+/* the hidden screenshots, stacked like a fanned deck */
+.see-more-thumbs {
+  display: flex;
+}
+.see-more-thumbs img {
+  width: 18px;
+  height: 30px;
+  object-fit: cover;
+  object-position: top;
+  border-radius: 4px;
+  border: 1.5px solid #0b0b0b;
+  background: #222;
+  transition: transform 200ms ease;
+}
+.see-more-thumbs img + img {
+  margin-left: -7px;
+}
+.see-more-thumbs img:nth-child(1) { transform: rotate(-8deg); }
+.see-more-thumbs img:nth-child(3) { transform: rotate(8deg); }
+.see-more:hover .see-more-thumbs img:nth-child(1) { transform: rotate(-12deg) translateX(-2px); }
+.see-more:hover .see-more-thumbs img:nth-child(3) { transform: rotate(12deg) translateX(2px); }
+.badge {
+  position: relative;
+  margin-top: 16px;
+  margin-bottom: 8px;
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.04);
+  overflow: hidden;
+  transition: background 150ms ease;
+}
+.badge:has(label.badge-head:hover) {
+  background: rgba(255, 255, 255, 0.07);
+}
+.badge + .badge {
+  margin-top: 8px;
+}
+.badge-head {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  padding: 18px 40px;
+  color: inherit;
+}
+label.badge-head {
+  cursor: pointer;
+}
+.award {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: #d9d9e3;
+}
+.laurel {
+  width: 22px;
+  height: 46px;
+  flex: none;
+  background: #fff;
+  -webkit-mask: url('/laurel.svg') center / contain no-repeat;
+  mask: url('/laurel.svg') center / contain no-repeat;
+}
+.laurel-r {
+  transform: scaleX(-1);
+}
+.award-text {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  text-align: center;
+}
+.award-store {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  color: rgba(255, 255, 255, 0.55);
+}
+.award-title {
+  font-size: 17px;
+  font-weight: 700;
+  line-height: 1.2;
+  color: #fff;
+  text-wrap: balance;
+}
+.badge-chevron {
+  position: absolute;
+  right: 14px;
+  top: 50%;
+  width: 18px;
+  height: 18px;
+  margin-top: -9px;
+  color: rgba(255, 255, 255, 0.5);
+  transition: transform 200ms ease;
+}
+.badge-toggle {
+  position: absolute;
+  opacity: 0;
+  width: 1px;
+  height: 1px;
+  pointer-events: none;
+}
+.badge-shots {
+  display: none;
+  margin-top: 0;
+  padding: 0 10px 12px;
+}
+.badge-toggle:checked ~ .badge-shots {
+  display: grid;
+}
+.badge-toggle:focus-visible ~ .badge-head {
+  outline: 2px solid #4f9cff;
+  outline-offset: -2px;
+  border-radius: 16px;
+}
+.badge-toggle:checked ~ .badge-head .badge-chevron {
+  transform: rotate(180deg);
+}
+.badge-store {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+.store-logo {
+  width: 13px;
+  height: 13px;
+  flex: none;
+}
+.badge-sep {
+  opacity: 0.6;
+}
 .reveal {
   position: relative;
   padding-bottom: 8px;
