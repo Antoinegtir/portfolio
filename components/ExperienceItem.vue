@@ -16,6 +16,11 @@ const STORES = [
   { match: 'GOOGLE PLAY', logo: '/stores/google-play.svg' },
   { match: 'THREADS', logo: '/icons/threads.webp' },
 ]
+// Country names in badges get their flag right after them
+const FLAGS: Record<string, string> = { FRANCE: '🇫🇷', France: '🇫🇷', US: '🇺🇸', Japan: '🇯🇵', JAPAN: '🇯🇵' }
+function flagify(text: string) {
+  return text.replace(/\b(FRANCE|France|US|Japan|JAPAN)\b/g, (m) => `${m} ${FLAGS[m]}`)
+}
 function titleParts(title: string) {
   return title.split('·').map((t) => {
     const text = t.trim()
@@ -137,11 +142,11 @@ onMounted(() => {
                 <span v-if="k" class="badge-sep" aria-hidden="true">·</span>
                 <span class="badge-store">
                   <img v-if="part.logo" :src="part.logo" alt="" class="store-logo" width="14" height="14">
-                  {{ part.text }}
+                  {{ flagify(part.text) }}
                 </span>
               </template>
             </span>
-            <span class="award-title">{{ b.subtitle }}</span>
+            <span class="award-title">{{ flagify(b.subtitle) }}</span>
           </div>
           <span class="laurel laurel-r" aria-hidden="true" />
         </div>
@@ -498,7 +503,7 @@ label.badge-head {
   font-size: 11px;
   font-weight: 600;
   letter-spacing: 0.08em;
-  color: rgba(255, 255, 255, 0.55);
+  color: #8f8f93; /* solid grey: an alpha colour would also fade the flag emoji */
 }
 .award-title {
   font-size: 17px;

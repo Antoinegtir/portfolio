@@ -49,7 +49,7 @@ export const experiences: Experience[] = [
     palette: ['#2ec4f0', '#e8341c', '#f7b500'],
     users: '1.000.000+',
     bullets: [
-      'Founding engineer on Stompers, ranked #1 in the US.',
+      'Founding member of a step counter social network.',
       'Built updates of the iOS/Android app.',
     ],
     images: [1, 2, 3, 4, 5, 6, 7].map((n) => `/screens/stompers-0${n}.webp`),
