@@ -24,6 +24,8 @@ export type Experience = {
   images?: string[]
   /** Optional achievement badges shown after the screenshots */
   badges?: Badge[]
+  /** Shown in place of the links when the app is no longer live, e.g. '2023 - 2026 💔' */
+  ended?: string
   /** Optional external links shown under the bullets */
   links?: { label: string; href: string }[]
 }
@@ -38,6 +40,22 @@ export const profile = {
 }
 
 export const experiences: Experience[] = [
+  {
+    id: 'stompers',
+    name: 'Stompers',
+    role: 'Founding Engineer',
+    period: '2026.11 - Present',
+    icon: '/icons/stompers.webp',
+    palette: ['#2ec4f0', '#e8341c', '#f7b500'],
+    users: '1.000.000+',
+    bullets: [
+      'Founding engineer on Stompers, ranked #1 in the US.',
+      'Built updates of the iOS/Android app.',
+    ],
+    images: [1, 2, 3, 4, 5, 6, 7].map((n) => `/screens/stompers-0${n}.webp`),
+    badges: [{ title: 'APP STORE US', subtitle: '#1 Health & Fitness', images: ['/screens/stompers-us-top1.webp'] }],
+    links: [{ label: 'App Store', href: 'https://apps.apple.com/us/app/stompers-fun-step-challenge/id6477849675' }],
+  },
   {
     id: 'wellnotes',
     name: 'Wellnotes',
@@ -91,6 +109,7 @@ export const experiences: Experience[] = [
     name: 'Vibes Widget',
     role: 'Founding Engineer',
     period: '2023.08 - 2025.11',
+    ended: '2023 - 2026 💔',
     icon: '/icons/vibes.webp',
     palette: ['#8b7fd6', '#b8a7e6', '#5b4bc4'],
     users: '3.000.000+',
@@ -126,6 +145,7 @@ export const experiences: Experience[] = [
     name: 'Dreamoji',
     role: 'Founding Engineer',
     period: '2024.09 - 2025.01',
+    ended: '2025 💔',
     icon: '/icons/dreamoji.webp',
     palette: ['#7c3aed', '#ec4899', '#f97316'],
     users: '300.000+',

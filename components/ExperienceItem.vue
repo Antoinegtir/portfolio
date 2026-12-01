@@ -76,6 +76,7 @@ onMounted(() => {
     <p v-if="experience.links?.length" class="links">
       <a v-for="l in experience.links" :key="l.href" :href="l.href" target="_blank" rel="noopener">{{ l.label }}</a>
     </p>
+    <p v-else-if="experience.ended" class="links ended">{{ experience.ended }}</p>
     <!-- The hidden checkbox + label toggle the extra screenshots in pure CSS (they are all
          server-rendered), so it works before hydration. No v-model on purpose: binding it would
          reset the box to Vue's initial value on mount and undo a click made before hydration. -->
@@ -299,6 +300,9 @@ onMounted(() => {
   color: #4f9cff;
   text-decoration: underline;
   text-underline-offset: 3px;
+}
+.ended {
+  color: #888;
 }
 .links a:hover {
   color: #fff;
