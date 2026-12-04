@@ -47,7 +47,7 @@ export const experiences: Experience[] = [
     period: '2026.11 - Present',
     icon: '/icons/stompers.webp',
     palette: ['#2ec4f0', '#e8341c', '#f7b500'],
-    users: '1.000.000+',
+    users: '2.000.000+',
     bullets: [
       'Founding member of a step counter social network.',
       'Built updates of the iOS/Android app.',
